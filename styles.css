@@ -407,6 +407,16 @@ h2 {
   margin-top: 6px;
 }
 
+.tip.tip-pulse {
+  animation: tipPulse 0.45s ease;
+}
+
+@keyframes tipPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.018); box-shadow: 8px 8px 0 var(--yellow); }
+  100% { transform: scale(1); }
+}
+
 /* Topics & Shared Card Styles */
 .grid {
   display: grid;
@@ -428,6 +438,16 @@ h2 {
 .card.reveal.in:hover {
   transform: translateY(-6px);
   box-shadow: 0 8px 0 var(--cocoa);
+}
+
+.topic-card {
+  display: block;
+  cursor: pointer;
+}
+
+.topic-card.active {
+  background: linear-gradient(180deg, #FFF7CC 0%, #FFE48A 100%);
+  box-shadow: 0 6px 0 var(--cocoa);
 }
 
 .grid .card:nth-child(3n+2) {
