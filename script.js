@@ -30,9 +30,12 @@
   ];
 
   function initDailyTip() {
+    const tipSectionEl = document.getElementById("tip");
+    const tipCardEl = document.querySelector("#tip .tip");
     const tipTextEl = document.getElementById("tip-text");
     const tipMetaEl = document.getElementById("tip-meta");
     const nextTipBtn = document.getElementById("next-tip");
+    const topicCards = Array.from(document.querySelectorAll(".topic-card[data-topic]"));
     if (!tipTextEl || !tipMetaEl || !nextTipBtn) return;
 
     let tips = FALLBACK_TIPS;
@@ -45,6 +48,49 @@
       tipTextEl.textContent = tip.text;
       tipMetaEl.textContent = `${tip.category} · نصيحة ${tipIndex + 1} من ${tips.length} · ${sourceLabel}`;
     }
+
+    function setActiveTopic(topic) {
+      topicCards.forEach((card) => {
+        card.classList.toggle("active", Boolean(topic) && card.dataset.topic === topic);
+      });
+    }
+
+    function showTopicTip(topic) {
+      let matches = tips
+        .map((t, idx) => (t.category === topic ? idx : -1))
+        .filter((idx) => idx !== -1);
+
+      if (matches.length === 0) {
+        matches = tips
+          .map((t, idx) => (t.category && t.category.includes(topic) ? idx : -1))
+          .filter((idx) => idx !== -1);
+      }
+
+      if (matches.length > 0) {
+        const curPos = matches.indexOf(tipIndex);
+        tipIndex = curPos >= 0 ? matches[(curPos + 1) % matches.length] : matches[0];
+        renderTip();
+      }
+
+      setActiveTopic(topic);
+
+      if (tipSectionEl) {
+        tipSectionEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (tipCardEl) {
+        tipCardEl.classList.remove("tip-pulse");
+        void tipCardEl.offsetWidth;
+        tipCardEl.classList.add("tip-pulse");
+      }
+    }
+
+    topicCards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        event.preventDefault();
+        const topic = card.dataset.topic || "";
+        if (topic) showTopicTip(topic);
+      });
+    });
 
     async function loadOnlineTips() {
       try {
@@ -67,6 +113,7 @@
 
     nextTipBtn.addEventListener("click", () => {
       tipIndex = (tipIndex + 1) % tips.length;
+      setActiveTopic("");
       renderTip();
     });
 
