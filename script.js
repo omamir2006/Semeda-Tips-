@@ -783,24 +783,15 @@
         `- المشكلة بالتفصيل: ${problemInput.value.trim()}`
       ];
 
-<<<<<<< HEAD
-      const message = lines.join("\n");
-
-      await copyToClipboard(message);
-
-      const messengerUrl = "https://m.me/Semedatips?text=" + encodeURIComponent(message);
-
-      statusEl.textContent = "الرسالة جاهزة في المسنجر، دوسي Enter عشان تبعتها";
-=======
       await copyToClipboard(lines.join("\n"));
 
+      const messengerUrl = "https://m.me/Semedatips?text=" + encodeURIComponent(lines.join("\n"));
+
       statusEl.textContent = "تم نسخ بياناتك، الصقيها في المحادثة";
->>>>>>> d44a3c076e39edbe86b0be7d709d44b2a0397aed
       statusEl.hidden = false;
 
       if (openTimer) clearTimeout(openTimer);
       openTimer = setTimeout(() => {
-<<<<<<< HEAD
         const win = window.open(messengerUrl, "_blank", "noopener,noreferrer");
         if (!win) {
           const link = document.createElement("a");
@@ -808,17 +799,7 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "افتحي المحادثة ←";
-          statusEl.replaceChildren("الرسالة جاهزة في المسنجر، دوسي Enter عشان تبعتها · ", link);
-=======
-        const win = window.open("https://m.me/Semedatips", "_blank", "noopener,noreferrer");
-        if (!win) {
-          const link = document.createElement("a");
-          link.href = "https://m.me/Semedatips";
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "افتحي المحادثة ←";
           statusEl.replaceChildren("تم نسخ بياناتك، الصقيها في المحادثة · ", link);
->>>>>>> d44a3c076e39edbe86b0be7d709d44b2a0397aed
         }
       }, 900);
     }
